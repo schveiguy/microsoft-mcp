@@ -1,7 +1,7 @@
 import httpx
 import time
 from typing import Any, Iterator
-from .auth import get_token
+from fastmcp.server.dependencies import get_access_token, AccessToken
 
 BASE_URL = "https://graph.microsoft.com/v1.0"
 # 15 x 320 KiB = 4,915,200 bytes
@@ -19,9 +19,10 @@ def request(
     data: bytes | None = None,
     max_retries: int = 3,
 ) -> dict[str, Any] | None:
-    headers = {
-        "Authorization": f"Bearer {get_token(account_id)}",
-    }
+    headers = { }
+    token: AccessToken | None = get_access_token()
+    if token:
+        headers["Authorization"] = f"Bearer {token}",
 
     if method == "GET":
         if "$search" in (params or {}):
