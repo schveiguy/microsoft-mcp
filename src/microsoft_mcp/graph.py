@@ -22,7 +22,7 @@ def request(
     headers = { }
     token: AccessToken | None = get_access_token()
     if token:
-        headers["Authorization"] = f"Bearer {token}",
+        headers["Authorization"] = f"Bearer {token.token}"
 
     if method == "GET":
         if "$search" in (params or {}):

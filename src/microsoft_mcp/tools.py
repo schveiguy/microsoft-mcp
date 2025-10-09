@@ -5,7 +5,7 @@ from typing import Any
 from fastmcp import FastMCP
 from . import graph, auth
 
-mcp = FastMCP("microsoft-mcp", auth=azureAuth)
+mcp = FastMCP("microsoft-mcp", auth=auth.azureAuth)
 
 FOLDERS = {
     k.casefold(): v
@@ -18,6 +18,13 @@ FOLDERS = {
         "archive": "archive",
     }.items()
 }
+
+@mcp.tool
+def get_user(
+) -> dict[str, Any]:
+    """Get information about the current user"""
+    result = graph.request("GET", "/me", params={})
+    return result
 
 @mcp.tool
 def list_emails(
